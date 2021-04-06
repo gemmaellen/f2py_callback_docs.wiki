@@ -46,7 +46,7 @@ print(simple_callback.evaluate_at_0(func))
 ```
 # External functions with array input of fixed size
 
-Building on our previous example, we might wish to write a Fortran subroutine that takes an external function with two-dimensional input. For example, the following code can be used to evaluate `func` at the two-dimensional point `x_val`:
+Building on our previous example, we might wish to write a Fortran subroutine that takes an external function with array input. For example, the following code can be used to evaluate `func` at `x_val`, which is an array of size 2:
 ```
 subroutine vec_to_scalar(func, x_val, f_val)
     implicit none
@@ -59,7 +59,22 @@ subroutine vec_to_scalar(func, x_val, f_val)
     f_val = func(x_val)
 end subroutine
 ```
+We save this code as array_input.f90, and compile as before:
+```
+python -m numpy.f2py -c array_input.f90 -m array_input
+```
+Now we can call this code in Python:
+```
+import array_input
+import numpy as np
 
+def func(x):
+    return x[0] + x[1]
+
+x = np.array([1,5])
+output = array_input.vec_to_scalar(func, x)
+print(output)
+```
 # External functions with array output of fixed size
 
 # A call-back that uses arrays of arbitrary size
