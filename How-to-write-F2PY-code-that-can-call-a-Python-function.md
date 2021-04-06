@@ -34,3 +34,12 @@ If we save this as `simple_callback.f90` then we can compile using F2PY by typin
 ```
 python -m numpy.f2py -c simple_callback.f90 -m simple_callback
 ```
+This creates a module that can be called in Python as follows:
+```
+import simple_callback
+
+def func(x):
+    return x * x
+
+print(simple_callback.evaluate_at_0(func))
+```
