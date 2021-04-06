@@ -4,7 +4,7 @@ F2PY is a Fortran to Python interface generator contained within NumPy that allo
 
 If you are new to F2PY, I recommend [this tutorial](https://sites.engineering.ucsb.edu/~shell/che210d/f2py.pdf). The official documentation for F2PY can be found [here](https://numpy.org/doc/stable/f2py/index.html).
 
-One thing that I found difficult, when starting to use F2PY, was the comparative lack of documentation around how to write call-backs, in Fortran, to Python functions. Call-backs involving arrays were particularly badly documented. I have found very few working examples, and some outright misinformation, such as the commenter on [this StackOverflow question](https://stackoverflow.com/questions/44703515/compiling-a-module-with-f2py-with-an-interface) who claims that it simply isn't possible to write a fortran subroutine that takes arbitrary arrays as input and output and use it with F2PY. This **is** possible, and if you read to the end I will show you how.
+One thing that I found difficult, when starting to use F2PY, was the comparative lack of documentation around how to write call-backs, in Fortran, to Python functions. Call-backs involving arrays were particularly badly documented. I have found very few working examples, and some outright misinformation, such as the commenter on [this StackOverflow question](https://stackoverflow.com/questions/44703515/compiling-a-module-with-f2py-with-an-interface) who claims that it simply isn't possible to write a Fortran subroutine that takes arbitrary arrays as input and output and use it with F2PY. This **is** possible, and if you read to the end I will show you how.
 
 # Writing a basic call-back
 
