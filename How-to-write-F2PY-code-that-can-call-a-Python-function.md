@@ -29,3 +29,8 @@ subroutine evaluate_at_0(func, f_val)
     f_val = func(0)
 end subroutine
 ```
+
+If we save this as `simple_callback.f90` then we can compile using F2PY by typing the following into a terminal:
+```
+python -m numpy.f2py -c simple_callback.f90 -m simple_callback
+```
