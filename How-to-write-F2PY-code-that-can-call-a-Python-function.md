@@ -6,7 +6,7 @@ If you are new to F2PY, I recommend [this tutorial](https://sites.engineering.uc
 
 One thing that I found difficult, when starting to use F2PY, was the comparative lack of documentation around how to write call-backs, in Fortran, to Python functions. Call-backs involving arrays were particularly badly documented. I have found very few working examples, and some outright misinformation, such as the commenter on [this StackOverflow question](https://stackoverflow.com/questions/44703515/compiling-a-module-with-f2py-with-an-interface) who claims that it simply isn't possible to write a Fortran subroutine that takes arbitrary arrays as input and output and use it with F2PY. This **is** possible. In particular, it is possible to write a Fortran subroutine that calls an external (Python) function that takes an arbitrary array as input and output. A working example is included towards the end of this page.
 
-# Writing a basic call-back
+# A basic call-back
 
 A _call-back_ happens when we pass a function to another function. For example, in Python we could write:
 
@@ -44,3 +44,6 @@ def func(x):
 
 print(simple_callback.evaluate_at_0(func))
 ```
+# A call-back that uses arrays
+
+# A call-back that uses arrays of arbitrary size
