@@ -4,7 +4,8 @@ If you are new to F2PY, I recommend [this tutorial](https://sites.engineering.uc
 
 One thing that I found difficult, when starting to use F2PY, was the comparative lack of documentation around how to write callbacks, in Fortran, to Python functions. A _callback_ happens when we pass a function to another function. For example, in Python we could write:
 
-```def evaluate_at_0(func):
+```
+def evaluate_at_0(func):
     return func(0)```
 
 This function takes another function `func` and returns the value of `func` at 0.
