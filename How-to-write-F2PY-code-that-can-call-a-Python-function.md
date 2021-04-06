@@ -6,6 +6,7 @@ One thing that I found difficult, when starting to use F2PY, was the comparative
 
 ```
 def evaluate_at_0(func):
-    return func(0)```
+    return func(0)
+```
 
 This function takes another function `func` and returns the value of `func` at 0.
