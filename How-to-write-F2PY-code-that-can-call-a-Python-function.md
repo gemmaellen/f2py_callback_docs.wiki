@@ -4,7 +4,7 @@ F2PY is a Fortran to Python interface generator contained within NumPy that allo
 
 If you are new to F2PY, I recommend [this tutorial](https://sites.engineering.ucsb.edu/~shell/che210d/f2py.pdf). The official documentation for F2PY can be found [here](https://numpy.org/doc/stable/f2py/index.html).
 
-One thing that I found difficult, when starting to use F2PY, was the comparative lack of documentation around how to write callbacks, in Fortran, to Python functions. A _callback_ happens when we pass a function to another function. For example, in Python we could write:
+One thing that I found difficult, when starting to use F2PY, was the comparative lack of documentation around how to write call-backs, in Fortran, to Python functions. A _call-back_ happens when we pass a function to another function. For example, in Python we could write:
 
 ```
 def evaluate_at_0(func):
@@ -13,6 +13,19 @@ def evaluate_at_0(func):
 
 This function takes another function `func` and returns the value of `func` at 0.
 
-# Writing a basic callback function
+# Writing a basic call-back
 
-Suppose we wanted to write an `evaluate_at_0` function in Fortran, and have it be called from Python. 
+Suppose we wanted to write an `evaluate_at_0` subroutine in Fortran, and have it be called from Python. [The official documentation](https://numpy.org/doc/stable/f2py/python-usage.html#call-back-arguments) gives some examples of simple call-back subroutines in Fortran 70, but if you are writing your own Fortran code then there is a good chance you are using Fortran 90, so I will give an example that takes advantage of Fortran 90 formats.
+
+```
+subroutine eval_func_at_0(func, f_val)
+    implicit none
+! f2py intent(callback) func
+    external :: func
+    real :: func
+    real, intent(out) :: f_val
+! f2py intent(out) f_val
+
+    f_val = func(0)
+end subroutine
+```
