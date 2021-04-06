@@ -26,7 +26,6 @@ subroutine evaluate_at_0(func, f_val)
     external :: func
     real :: func
     real, intent(out) :: f_val
-! f2py intent(out) f_val
 
     f_val = func(0)
 end subroutine
