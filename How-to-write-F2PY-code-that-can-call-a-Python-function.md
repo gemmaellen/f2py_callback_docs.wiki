@@ -10,3 +10,7 @@ def evaluate_at_0(func):
 ```
 
 This function takes another function `func` and returns the value of `func` at 0.
+
+# Writing a basic callback function
+
+Suppose we wanted to write an `evaluate_at_0` function in Fortran, and have it be called from Python. 
