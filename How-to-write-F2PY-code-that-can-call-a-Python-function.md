@@ -44,6 +44,22 @@ def func(x):
 
 print(simple_callback.evaluate_at_0(func))
 ```
-# A call-back that uses arrays
+# External functions with array input of fixed size
+
+Building on our previous example, we might wish to write a Fortran subroutine that takes an external function with two-dimensional input. For example, the following code can be used to evaluate `func` at the two-dimensional point `x_val`:
+```
+subroutine vec_to_scalar(func, x_val, f_val)
+    implicit none
+! f2py intent(callback) func
+    external :: func
+    real :: func
+    real, dimension(2), intent(in) :: x_val
+    real, intent(out) :: f_val
+
+    f_val = func(x_val)
+end subroutine
+```
+
+# External functions with array output of fixed size
 
 # A call-back that uses arrays of arbitrary size
