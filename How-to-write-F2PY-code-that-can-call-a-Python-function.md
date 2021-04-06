@@ -75,6 +75,7 @@ x = np.array([1,5])
 output = array_input.vec_to_scalar(func, x)
 print(output)
 ```
+We find that the output is `6.0`, as expected.
 # External functions with array output of fixed size
 
 # A call-back that uses arrays of arbitrary size
