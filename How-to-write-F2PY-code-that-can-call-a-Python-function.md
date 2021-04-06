@@ -1,3 +1,5 @@
+# Introduction
+
 F2PY is a Fortran to Python interface generator contained within NumPy that allows Fortran code to be wrapped into a module that can be called from Python. This is particularly useful when you want to write fast numerical code, because Fortran code often runs considerably faster than the equivalent Python code.
 
 If you are new to F2PY, I recommend [this tutorial](https://sites.engineering.ucsb.edu/~shell/che210d/f2py.pdf). The official documentation for F2PY can be found [here](https://numpy.org/doc/stable/f2py/index.html).
