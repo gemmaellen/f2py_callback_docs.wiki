@@ -18,7 +18,7 @@ This function takes another function `func` and returns the value of `func` at 0
 Suppose we wanted to write an `evaluate_at_0` subroutine in Fortran, and have it be called from Python. [The official documentation](https://numpy.org/doc/stable/f2py/python-usage.html#call-back-arguments) gives some examples of simple call-back subroutines in Fortran 70, but if you are writing your own Fortran code then there is a good chance you are using Fortran 90, so I will give an example that takes advantage of Fortran 90 formats.
 
 ```
-subroutine eval_func_at_0(func, f_val)
+subroutine evaluate_at_0(func, f_val)
     implicit none
 ! f2py intent(callback) func
     external :: func
