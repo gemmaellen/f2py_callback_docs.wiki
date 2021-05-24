@@ -136,7 +136,7 @@ Compiling in the usual way, and replacing `this_has_a_bug` with `this_will_work`
 
 # Modifying the signature file
 
-The `this_will_work` function defined above is _very_ easy to break. In particular, suppose we wanted to modify `f_val` somehow, instead of just outputting it directly. For example, suppose we want to multiply the output by 2. We might do this by defining a new value `f_temp` to be our output from `func`, and then use this value to calculate our output `f_val`: 
+The `this_will_work` function defined above is _very_ easy to break. In particular, suppose we wanted to modify `f_val` somehow, instead of just outputting it directly. We could want to multiply the output by 2, for example. We might do this by defining a new value `f_temp` to be our output from `func`, and then use this value to calculate our output `f_val`: 
 
 ```
 subroutine new_bug(func, x_val, f_val)
