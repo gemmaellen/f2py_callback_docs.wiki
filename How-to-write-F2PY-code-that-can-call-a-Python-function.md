@@ -152,9 +152,81 @@ subroutine new_bug(func, x_val, f_val)
 
 end subroutine
 ```
-If you compile this, and call it in Python, in the way shown above, you will get ... actually, I cannot tell you what you will get. You'll get no error messages. You also probably won't get the same answer twice.
+If you compile this, and call it in Python, exactly as before, you will get ... actually, I cannot tell you what you will get. You'll get no error messages. You also probably won't get the same answer twice.
 
 What has gone wrong?
+
+To answer this question, we will need to compile our code more carefully. We will use what the F2PY documentation refers to as [the smart way](https://numpy.org/doc/stable/f2py/f2py.getting-started.html#the-smart-way). This involves first creating a [signature file](https://numpy.org/doc/stable/f2py/signature-file.html) by typing the following into the command line:
+
+```
+python -m numpy.f2py array_input_and_output.f90 -m array_input_and_output -h array_input_and_output.pyf
+```
+This will produce a file `array_input_and_output.pyf` with the following contents:
+```
+!    -*- f90 -*-
+! Note: the context of this file is case sensitive.
+
+python module new_bug__user__routines 
+    interface new_bug_user_interface 
+        subroutine func(x_val,f_temp) ! in :array_input_and_output:array_input_and_output.f90:new_bug:unknown_interface
+            real dimension(2),intent(in) :: x_val
+            real dimension(2) :: f_temp
+        end subroutine func
+    end interface new_bug_user_interface
+end python module new_bug__user__routines
+python module array_input_and_output ! in 
+    interface  ! in :array_input_and_output
+        subroutine new_bug(func,x_val,f_val) ! in :array_input_and_output:array_input_and_output.f90
+            use new_bug__user__routines
+            external func
+            real dimension(2),intent(in) :: x_val
+            real dimension(2),intent(out) :: f_val
+        end subroutine new_bug
+    end interface 
+end python module array_input_and_output
+
+! This file was auto-generated with f2py (version:2).
+! See http://cens.ioc.ee/projects/f2py2e/
+```
+You may note that there are two parts to this signature file. The first, `python module new_bug__user__routines`, deals with the callback. The second, `python module array_input_and_output`, deals with inputs and outputs of the function(s) defined in the file. Our problem lies in the first part of the file, the part that deals with the callback. Zooming in a little:
+```
+        subroutine func(x_val,f_temp) ! in :array_input_and_output:array_input_and_output.f90:new_bug:unknown_interface
+            real dimension(2),intent(in) :: x_val
+            real dimension(2) :: f_temp
+        end subroutine func
+```
+What does F2PY know about our call-back function `func`? It knows that it has input `x_val`, and it knows that it has ... something ... `f_temp`. It does not know that `f_temp` is supposed to be output. _That_ is what has caused this issue, and now that we have found the problem it is easily fixed. We simply modify the `real dimension(2) :: f_temp` line in the signature file so that it now says `real dimension(2),intent(out) :: f_temp`. Here is the new signature file, with that one change made:
+```
+!    -*- f90 -*-
+! Note: the context of this file is case sensitive.
+
+python module new_bug__user__routines 
+    interface new_bug_user_interface 
+        subroutine func(x_val,f_temp) ! in :array_input_and_output:array_input_and_output.f90:new_bug:unknown_interface
+            real dimension(2),intent(in) :: x_val
+            real dimension(2), intent(out) :: f_temp
+        end subroutine func
+    end interface new_bug_user_interface
+end python module new_bug__user__routines
+python module array_input_and_output ! in 
+    interface  ! in :array_input_and_output
+        subroutine new_bug(func,x_val,f_val) ! in :array_input_and_output:array_input_and_output.f90
+            use new_bug__user__routines
+            external func
+            real dimension(2),intent(in) :: x_val
+            real dimension(2),intent(out) :: f_val
+        end subroutine new_bug
+    end interface 
+end python module array_input_and_output
+
+! This file was auto-generated with f2py (version:2).
+! See http://cens.ioc.ee/projects/f2py2e/
+```
+We now compile F2PY via the signature file by typing the following into the command line:
+```
+python -m numpy.f2py -c array_input_and_output.pyf array_input_and_output.f90
+```
+Behold, our function `new_bug` has now been fixed!
 
 # A call-back that uses arrays of arbitrary size
 
