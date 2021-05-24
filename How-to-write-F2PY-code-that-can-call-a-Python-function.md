@@ -106,7 +106,7 @@ def func(x):
     return x
 
 x = np.array([1,5])
-output = array_input.this_has_a_bug(func, x)
+output = array_input_and_output.this_has_a_bug(func, x)
 print(output)
 ```
 This code runs with no error messages! Unfortunately, the printed output is `[1. 1.]` rather than the expected `[1. 5.]`. _Yikes_.
