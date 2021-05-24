@@ -109,7 +109,17 @@ x = np.array([1,5])
 output = array_input_and_output.this_has_a_bug(func, x)
 print(output)
 ```
-This code runs with no error messages! Unfortunately, the printed output is `[1. 1.]` rather than the expected `[1. 5.]`. _Yikes_.
+This code runs with no error messages! Unfortunately, the printed output is `[1. 1.]` rather than the expected `[1. 5.]`. _Yikes_. This is a serious problem. Note that it can also arise with functions that have scalar input and array output.
+
+There is more than one way to invoke an external function in Fortran. Above, we have done it like this:
+```
+  f_val = func(x_val)
+```
+We could also have used the following syntax, however:
+```
+  call func(x_val, f_val)
+```
+When a function has array output, we need to use the latter way of invoking `func`.
 
 # A call-back that uses arrays of arbitrary size
 
