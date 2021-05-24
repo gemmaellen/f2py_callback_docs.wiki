@@ -119,7 +119,7 @@ We could also have used the following syntax, however:
 ```
   call func(x_val, f_val)
 ```
-When a function has array output, we need to use the latter way of invoking `func`. For technical reasons, this means we should no longer include the `real :: func` line in the preamble:
+When a function has array output, we need to use the latter way of invoking `func`. For technical reasons, this means we should no longer include the `real :: func` type declaration:
 
 ```
 subroutine this_will_work(func, x_val, f_val)
