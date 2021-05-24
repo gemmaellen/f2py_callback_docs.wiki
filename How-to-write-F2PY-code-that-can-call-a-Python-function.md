@@ -93,13 +93,13 @@ subroutine this_has_a_bug(func, x_val, f_val)
 end subroutine
 ```
 
-As you might guess from the spoiler-y function name, this doesn't actually work. It will compile just fine, however, if we save it as array_input_and_output.f90 and type this in the command line:
+As you might guess from the spoiler-y function name, this doesn't actually work. It will compile just fine, however, if we save it as `array_input_and_output.f90` and type this in the command line:
 ```
 python -m numpy.f2py -c array_input_and_output.f90 -m array_input_and_output
 ```
 We can even call it from Python:
 ```
-import array_input
+import array_input_and_output
 import numpy as np
 
 def func(x):
