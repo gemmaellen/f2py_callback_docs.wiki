@@ -134,5 +134,27 @@ end subroutine
 ```
 Compiling in the usual way, and replacing `this_has_a_bug` with `this_will_work` in the Python code above will give the desired output of `[1. 5.]`.
 
+# Modifying the signature file
+
+The `this_will_work` function defined above is _very_ easy to break. In particular, suppose we wanted to modify `f_val` somehow, instead of just outputting it directly. For example, suppose we want to multiply the output by 2. We might do this by defining a new value `f_temp` to be our output from `func`, and then use this value to calculate our output `f_val`: 
+
+```
+subroutine new_bug(func, x_val, f_val)
+  implicit none
+! f2py intent(callback) func
+  external :: func
+  real, dimension(2), intent(in) :: x_val
+  real, dimension(2), intent(out) :: f_val
+  real, dimension(2) :: f_temp
+
+  call func(x_val, f_temp)
+  f_val = 2 * f_temp
+
+end subroutine
+```
+If you compile this, and call it in Python, in the way shown above, you will get ... actually, I cannot tell you what you will get. You'll get no error messages. You also probably won't get the same answer twice.
+
+What has gone wrong?
+
 # A call-back that uses arrays of arbitrary size
 
