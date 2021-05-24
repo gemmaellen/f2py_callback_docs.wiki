@@ -119,7 +119,20 @@ We could also have used the following syntax, however:
 ```
   call func(x_val, f_val)
 ```
-When a function has array output, we need to use the latter way of invoking `func`.
+When a function has array output, we need to use the latter way of invoking `func`. For technical reasons, this means we should no longer include the `real :: func` line in the preamble:
+
+```
+subroutine this_will_work(func, x_val, f_val)
+  implicit none
+! f2py intent(callback) func
+  external :: func
+  real, dimension(2), intent(in) :: x_val
+  real, dimension(2), intent(out) :: f_val
+
+  call func(x_val, f_val)
+end subroutine
+```
+Compiling in the usual way, and replacing `this_has_a_bug` with `this_will_work` in the Python code above will give the desired output of `[1. 5.]`.
 
 # A call-back that uses arrays of arbitrary size
 
