@@ -78,4 +78,38 @@ print(output)
 We find that the output is `6.0`, as expected.
 # External functions with array output of fixed size
 
+Let us modify `vec_to_scalar` so that it will produce vector output. The most intuitive way to do so would be as follows:
+
+```
+subroutine this_has_a_bug(func, x_val, f_val)
+  implicit none
+! f2py intent(callback) func
+  external :: func
+  real :: func
+  real, dimension(2), intent(in) :: x_val
+  real, dimension(2), intent(out) :: f_val
+
+  f_val = func(x_val)
+end subroutine
+```
+
+As you might guess from the spoiler-y function name, this doesn't actually work. It will compile just fine, however, if we save it as array_input_and_output.f90 and type this in the command line:
+```
+python -m numpy.f2py -c array_input_and_output.f90 -m array_input_and_output
+```
+We can even call it from Python:
+```
+import array_input
+import numpy as np
+
+def func(x):
+    return x
+
+x = np.array([1,5])
+output = array_input.this_has_a_bug(func, x)
+print(output)
+```
+This code runs with no error messages! Unfortunately, the printed output is `[1. 1.]` rather than the expected `[1. 5.]`. _Yikes_.
+
 # A call-back that uses arrays of arbitrary size
+
