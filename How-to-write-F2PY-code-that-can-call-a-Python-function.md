@@ -188,7 +188,7 @@ end python module array_input_and_output
 ! This file was auto-generated with f2py (version:2).
 ! See http://cens.ioc.ee/projects/f2py2e/
 ```
-You may note that there are two parts to this signature file. The first, `python module new_bug__user__routines`, deals with the callback. The second, `python module array_input_and_output`, deals with inputs and outputs of the function(s) defined in the file. Our problem lies in the first part of the file, the part that deals with the callback. Zooming in a little:
+You may note that there are two parts to this signature file. The first, `python module new_bug__user__routines`, deals with the call-back. The second, `python module array_input_and_output`, deals with inputs and outputs of the function(s) defined in the file. Our problem lies in the first part of the file, the part that deals with the call-back. Zooming in a little:
 ```
         subroutine func(x_val,f_temp) ! in :array_input_and_output:array_input_and_output.f90:new_bug:unknown_interface
             real dimension(2),intent(in) :: x_val
