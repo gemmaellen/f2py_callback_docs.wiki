@@ -195,7 +195,7 @@ You may note that there are two parts to this signature file. The first, `python
             real dimension(2) :: f_temp
         end subroutine func
 ```
-What does F2PY know about our call-back function `func`? It knows that it has input `x_val`, and it knows that it has ... something ... `f_temp`. It does not know that `f_temp` is supposed to be output. _That_ is what has caused this issue, and now that we have found the problem it is easily fixed. We simply modify the `real dimension(2) :: f_temp` line in the signature file so that it now says `real dimension(2),intent(out) :: f_temp`. Here is the new signature file, with that one change made:
+What does F2PY know about `func`? It knows that it has input `x_val`, and it knows that it has ... something ... `f_temp`. It does not know that `f_temp` is supposed to be output. _That_ is what has caused this issue, and now that we have found the problem it is easily fixed. We simply modify the `real dimension(2) :: f_temp` line in the signature file so that it now says `real dimension(2),intent(out) :: f_temp`. Here is the new signature file, with that one change made:
 ```
 !    -*- f90 -*-
 ! Note: the context of this file is case sensitive.
