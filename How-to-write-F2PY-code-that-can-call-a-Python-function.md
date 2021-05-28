@@ -267,4 +267,21 @@ C END OF FILE ARRAY.F
 ```
 Notably, the comments in this file declare to F2PY that the dimension integers `N` and `M` are `intent(hide),depend(a) :: n=shape(a,0), m=shape(a,1)`. What does this mean? It means that this function can be called from Python using just one argument `A`, and F2PY will figure out for itself what `N` and `M` should be, based on the size of `A`.
 
-We can use a similar technique to rescue our function above.
+We can use a similar technique to rescue our function above. Specifically, if we want the input and output to be the _same_ (arbitrary) size, we can do this as follows:
+
+```
+subroutine arbitrary_size_array_callback(func, x_val, f_val, n)
+    implicit none
+! f2py intent(callback) func
+    external :: func
+    real, dimension(n), intent(in) :: x_val
+! f2py depend (n) :: x_val
+    real, dimension(n), intent(out) :: f_val
+    integer :: n
+! f2py intent(hide) n
+
+    call func(x_val, f_val, n)
+end subroutine
+```
+
+In this subroutine, we expect that `f_val` and `x_val` will both be of size `n`. The function will figure out for itself what `n` is based on the `x_val` that it is given when called from Python. It will then re-use that size with `f_val`.
