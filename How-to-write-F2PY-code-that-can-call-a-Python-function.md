@@ -17,7 +17,7 @@ def evaluate_at_0(func):
 
 This function takes another function `func` and returns the value of `func` at 0.
 
-Suppose we wanted to write an `evaluate_at_0` subroutine in Fortran, and have it be called from Python. [The official documentation](https://numpy.org/doc/stable/f2py/python-usage.html#call-back-arguments) gives some examples of simple call-back subroutines in Fortran 70, but if you are writing your own Fortran code then there is a good chance you are using Fortran 90, so I will give an example that takes advantage of Fortran 90 formats.
+Suppose we wanted to write an `evaluate_at_0` subroutine in Fortran, and have it be called from Python. [The official documentation](https://numpy.org/doc/stable/f2py/python-usage.html#call-back-arguments) gives some examples of simple call-back subroutines in Fortran 77, but if you are writing your own Fortran code then there is a good chance you are using Fortran 90, so I will give an example that takes advantage of Fortran 90 formats.
 
 ```
 subroutine evaluate_at_0(func, f_val)
@@ -244,4 +244,27 @@ end subroutine
 ```
 This would seem to be the obvious way to use arbitrary array sizes in this context, but, sadly, it fails.
 
-Fortunately, this is not the only way to pass an array of arbitrary dimension to F2PY.
+Fortunately, this is not the only way to pass an array of arbitrary dimension to F2PY. The section of the F2PY documentation on [array arguments](https://numpy.org/doc/stable/f2py/python-usage.html#array-arguments) gives the following example, written in Fortran 77:
+
+```
+C FILE: ARRAY.F
+      SUBROUTINE FOO(A,N,M)
+C
+C     INCREMENT THE FIRST ROW AND DECREMENT THE FIRST COLUMN OF A
+C
+      INTEGER N,M,I,J
+      REAL*8 A(N,M)
+Cf2py intent(in,out,copy) a
+Cf2py integer intent(hide),depend(a) :: n=shape(a,0), m=shape(a,1)
+      DO J=1,M
+         A(1,J) = A(1,J) + 1D0
+      ENDDO
+      DO I=1,N
+         A(I,1) = A(I,1) - 1D0
+      ENDDO
+      END
+C END OF FILE ARRAY.F
+```
+Notably, the comments in this file declare to F2PY that the dimension integers `N` and `M` are `intent(hide), depend(A)`. What does this mean? It means that this function can be called from Python using just one argument `A`, and F2PY will figure out for itself what `N` and `M` should be, based on the size of `A`.
+
+We can use a similar technique to rescue our function above.
