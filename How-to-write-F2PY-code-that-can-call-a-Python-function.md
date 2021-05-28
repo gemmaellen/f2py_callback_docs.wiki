@@ -230,7 +230,7 @@ Behold, our function `new_bug` has now been fixed!
 
 # A call-back that uses arrays of arbitrary size
 
-In Fortran 90 we can have arrays of arbitrary size, declared by saying `dimension(:)`. Sometimes F2PY can handle this and sometimes it cannot. The following subroutine was written by taking the `this_will_work` function, above, and converting `dimension(2)` to `dimension(:)`:
+In Fortran 90 we can have arrays of arbitrary size, declared by saying `dimension(:)`. Sometimes F2PY can handle this and sometimes it cannot. The following subroutine was written by taking the `this_will_work`, above, and converting `dimension(2)` to `dimension(:)`:
 ```
 subroutine sadly_this_will_not_work(func, x_val, f_val)
   implicit none
