@@ -265,6 +265,6 @@ Cf2py integer intent(hide),depend(a) :: n=shape(a,0), m=shape(a,1)
       END
 C END OF FILE ARRAY.F
 ```
-Notably, the comments in this file declare to F2PY that the dimension integers `N` and `M` are `intent(hide), depend(A)`. What does this mean? It means that this function can be called from Python using just one argument `A`, and F2PY will figure out for itself what `N` and `M` should be, based on the size of `A`.
+Notably, the comments in this file declare to F2PY that the dimension integers `N` and `M` are `intent(hide),depend(a) :: n=shape(a,0), m=shape(a,1)`. What does this mean? It means that this function can be called from Python using just one argument `A`, and F2PY will figure out for itself what `N` and `M` should be, based on the size of `A`.
 
 We can use a similar technique to rescue our function above.
