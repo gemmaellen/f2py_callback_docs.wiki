@@ -284,4 +284,17 @@ subroutine arbitrary_size_array_callback(func, x_val, f_val, n)
 end subroutine
 ```
 
-In this subroutine, we expect that `f_val` and `x_val` will both be of size `n`. The function will figure out for itself what `n` is based on the `x_val` that it is given when called from Python. It will then re-use that size with `f_val`.
+In this subroutine, we expect that `f_val` and `x_val` will both be of size `n`. The function will figure out for itself what `n` is based on the `x_val` that it is given when called from Python. It will then re-use that size with `f_val`. So, for example, if we save the above in our array_input_and_output.f90 file, we can call it from Python as follows:
+
+```
+import array_input_and_output
+import numpy as np
+
+def func(x):
+    return x
+
+x = np.array([1,5])
+output = array_input_and_output.arbitrary_size_array_callback(func, x)
+print(output)
+```
+This will give the expected output of `[1. 5.]`.
